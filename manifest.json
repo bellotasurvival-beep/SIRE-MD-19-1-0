@@ -1,0 +1,28 @@
+{
+  "name": "SIRE-MD",
+  "short_name": "SIRE-MD",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#f5f5f5",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait",
+  "scope": "./",
+  "lang": "es",
+  "categories": [
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "Icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Icono.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

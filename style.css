@@ -1,0 +1,735 @@
+/* Estilos unificados para botones principales del sidebar */
+#sidebarIntervencionButton, 
+#sidebarPlantillasButton,
+#sidebarGestionTrenesButton {
+    font-family: Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    line-height: 40px !important; /* Ajustado para altura de 40px */
+    color: white !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2) !important;
+}
+
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+html { overscroll-behavior-y: contain; height: 100%; }
+body { margin: 0; background-color: #f5f5f5; overscroll-behavior-y: contain; position: relative; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }
+h1, h2 { text-align: center; margin: 10px 0; }
+h1 { font-size: 24px; }
+h2 { font-size: 14px; color: #666; font-style: italic; }
+.version { text-align: center; font-size: 12px; color: #999; margin-bottom: 10px; }
+
+/* === INICIO: Estilos para la pantalla de re-entrada a pantalla completa === */
+#reenter-fullscreen-prompt {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9998;
+    display: none; /* Oculto por defecto */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+.prompt-content { max-width: 400px; }
+#reenter-fullscreen-btn { width: auto; padding: 15px 30px; font-size: 18px; font-weight: bold; background-color: #4CAF50 !important; color: white !important; border-radius: 12px; margin-top: 20px; text-transform: uppercase; }
+#reenter-fullscreen-btn:hover { background-color: #45a049 !important; }
+/* === FIN: Estilos de re-entrada === */
+
+select { width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; border-radius: 5px; border: 1px solid #ddd; text-align: center; }
+.section { margin: 25px 0; padding: 10px 0; border-bottom: 2px solid #000; }
+.section:last-child { border-bottom: none; }
+.section-title { font-weight: bold; margin-bottom: 5px; cursor: pointer; display: flex; justify-content: center; align-items: center; } 
+.section-title .arrow-icon { font-size: 20px; margin-left: 8px; }
+
+button { width: 100%; padding: 8px; margin: 5px 0; font-size: 14px; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); transition: all 0.2s ease; font-family: Arial, sans-serif; }
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.25); }
+button:active { transform: translateY(1px); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+#searchButton { background-color: #bc1a1a !important; color: white !important; width: 150px !important; height: auto !important; padding: 12px !important; font-size: 15px !important; font-weight: bold !important; border-radius: 8px !important; text-transform: uppercase !important; box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important; transition: all 0.3s ease !important; margin: 0 !important; border: none !important; }
+#searchButton:hover { background-color: #a01616 !important; transform: translateY(-2px) !important; box-shadow: 0 6px 8px rgba(0,0,0,0.15) !important; }
+#searchButton:active { background-color: #a01616 !important; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2) !important; }
+.search-container { display: flex !important; justify-content: center !important; align-items: center !important; gap: 10px !important; padding: 10px 0 !important; }
+
+#plantillasSection { display: none; position: relative !important; overflow-y: hidden; padding-top: 70px; height: 100vh; }
+.plantilla-header-fixed { position: fixed; top: 10px; left: 0; right: 0; z-index: 980; background-color: transparent !important; padding: 5px 10px; box-shadow: none !important; display: flex; justify-content: center; align-items: center; }
+.inversion-buttons { position: static; display: flex; justify-content: center; align-items: center; width: auto; padding: 0; box-shadow: none; background-color: transparent; }
+#plantillaContentScrollable { padding-top: 0; height: 100%; overflow-y: auto; }
+#plantillaContent { padding: 10px; }
+
+.plantilla-trd594 { margin: 5px auto; padding: 0; background-color: transparent; border-radius: 10px; max-width: 90%;}
+.trd-title { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 20px; } 
+.trd-seats-row { display: flex; justify-content: space-between; margin: 5px 0; }
+.trd-seat { /* width: 40px; height: 40px; */ display: flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: bold; cursor: pointer; background-color: #4CAF50; color: black; font-family: Arial, sans-serif; transition: all 0.2s ease; }
+.trd-seat.occupied { background-color: #f44336; color: white; }
+.trd-empty { /* width: 40px; height: 40px; */ }
+.trd-sa-seat { font-size: 16px; }
+.trd-placeholder { /* width: 40px; height: 40px; */ display: flex; align-items: center; justify-content: center; font-family: monospace; color: #ccc; }
+
+.resetStopButton { color: black !important; } 
+#resetAllButton.hidden-button { display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; margin: 0 !important; padding: 0 !important; position: absolute !important; overflow: hidden !important; }
+#toggleSeatsButton { background-color: #2196F3; color: white; }
+.showSeatsButton { background-color: #9e9e9e; color: white; }
+
+#searchBox { width: 120px !important; padding: 8px !important; margin: 0 !important; font-size: 15px !important; border-radius: 8px !important; border: 2px solid #000000 !important; text-align: center !important; }
+.seats-container { padding-bottom: 70px; }
+.seat { margin-bottom: 10px; text-align: center; }
+.seat-number, .standing-number { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; padding: 5px 10px; margin-bottom: 5px; display: block; width: 100%; background-color: #4CAF50; color: black; border-radius: 5px; cursor: pointer; position: relative; transition: transform 0.2s, box-shadow 0.2s; user-select: none; }
+.standing-number { width: 100px; text-align: center; margin-left: auto; margin-right: auto; }
+
+.stops { padding: 10px; background-color: #f9f9f9; border-radius: 0 0 5px 5px; margin-top: 5px; display: none; }
+
+/* --- INICIO: ESTILOS MODIFICADOS PARA NAVEGACIÓN EN CABECERA --- */
+.navigation {
+    position: static; /* Ya no es fijo */
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: transparent; /* Se adapta al fondo de la cabecera */
+    padding: 10px 0;
+    box-shadow: none; /* Sin sombra propia */
+    z-index: auto;
+}
+.navigation button {
+    width: 24%;
+    padding: 10px 0;
+    font-size: 12px;
+    margin: 0;
+}
+#header-controls-swap-area {
+    width: 100%;
+    border-bottom: 2px solid #000;
+}
+/* --- FIN: ESTILOS MODIFICADOS PARA NAVEGACIÓN EN CABECERA --- */
+
+
+.total-container { margin-top: 20px !important; padding: 15px !important; background-color: #e0e0e0 !important; border-radius: 8px !important; margin-bottom: 20px !important; max-width: 90% !important; margin-left: auto !important; margin-right: auto !important; box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important; }
+.total-container h3 { text-align: center !important; margin-top: 0 !important; margin-bottom: 15px !important; color: #333 !important; font-size: 18px !important; font-weight: bold !important; }
+.total-item { display: flex !important; justify-content: space-between !important; padding: 5px 10px !important; border-bottom: 1px solid #ccc !important; }
+.total-item:last-child { border-bottom: none !important; }
+.total-item div:last-child { font-weight: bold !important; }
+
+#standingSection { margin-top: 20px; border-top: 2px solid #000; padding-top: 10px; }
+.standingTitle { text-align: center; font-weight: bold; margin: 10px 0; color: black !important; }
+.standing-seat { display: flex; flex-direction: column; margin-bottom: 10px; }
+.standing-field { width: 100px; padding: 5px; margin-top: 5px; border: 1px solid #ddd; border-radius: 3px; display: block; margin-left: auto; margin-right: auto; }
+.stop-checkbox label span.facultativa, .stop-checkbox label span.ot, .stop-checkbox label span.facultativa-ot, .stop-checkbox label span.microbus, .stop-checkbox label span.autobus, .stop-checkbox label span.facultativa-autobus { background-color: inherit !important; color: white !important; display: inline !important; padding: 2px 5px !important; border-radius: 3px !important; width: auto !important; position: relative; z-index: 1; }
+
+/* INICIO: Estilos de color unificados (CORREGIDO) */
+/* Regla para la vista de lista (Modo Normal) */
+.seat-number.facultativa, .seat-number.ot, .seat-number.facultativa-ot, .seat-number.microbus, .seat-number.autobus, .seat-number.facultativa-autobus, .standing-number.facultativa, .standing-number.ot, .standing-number.facultativa-ot, .standing-number.microbus, .standing-number.autobus, .standing-number.facultativa-autobus {
+    width: 100% !important;
+    display: block !important;
+    color: white !important;
+}
+
+/* Regla para la vista de cuadrícula (Modo Rápido y Plantilla) y botones */
+.trd-seat.facultativa, .trd-seat.ot, .trd-seat.facultativa-ot, .trd-seat.microbus, .trd-seat.autobus, .trd-seat.facultativa-autobus,
+#fastModeStopsHeader .action-button.facultativa, #fastModeStopsHeader .action-button.ot, #fastModeStopsHeader .action-button.facultativa-ot, #fastModeStopsHeader .action-button.microbus, #fastModeStopsHeader .action-button.autobus, #fastModeStopsHeader .action-button.facultativa-autobus {
+    color: white !important; /* Solo cambiamos el color del texto, no el tamaño ni el display */
+}
+/* FIN: Estilos de color */
+
+.facultativa, .stop-checkbox label span.facultativa { background-color: #FF69B4 !important; }
+.ot, .stop-checkbox label span.ot { background-color: #FFA500 !important; }
+.facultativa-ot, .stop-checkbox label span.facultativa-ot { background-color: #FF00FF !important; }
+.microbus, .stop-checkbox label span.microbus { background-color: #87CEFA !important; }
+.autobus, .stop-checkbox label span.autobus { background-color: #808080 !important; }
+.facultativa-autobus, .stop-checkbox label span.facultativa-autobus { background-color: #A52A2A !important; }
+.occupied { background-color: #f44336 !important; color: white !important; }
+
+.legend { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background-color:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.5); z-index:1000; max-width:90%; }
+.legend-item { display:flex; align-items:center; margin-bottom:10px; }
+.legend-color { width:20px; height:20px; margin-right:10px; border-radius:3px; }
+.legend-close { text-align:center; margin-top:10px; }
+.legend-close button { background-color:#f44336; color:white; padding:5px 10px; width:auto; }
+
+/* --- INICIO: NUEVOS ESTILOS PARA CABECERA FIJA Y SCROLL --- */
+#mainSection { 
+    display: none; 
+    position: relative !important; 
+    height: 100vh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+#intervention-header {
+    flex-shrink: 0; /* No se encoge */
+    background-color: #f5f5f5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+#intervention-scroll-content {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    overflow-y: auto;
+    padding: 0 15px;
+}
+/* --- FIN: NUEVOS ESTILOS --- */
+
+#gestionTrenesSection { display: none; position: relative !important; overflow-y: auto !important; padding-top: 70px; height: 100vh; }
+#fastModeSection { padding-bottom: 0px; } 
+
+.stop-checkbox { display: flex; align-items: center; margin-bottom: 8px; width: 100%; position: relative; z-index: 1;}
+.stop-checkbox label { overflow: hidden; text-overflow: ellipsis; margin-left: 5px; font-size: 13px; vertical-align: middle; cursor: pointer; padding: 2px 5px !important; }
+.stop-checkbox input[type="checkbox"] { width: 25px; height: 25px; accent-color: #4CAF50; vertical-align: middle; margin-right: 8px; cursor: pointer; flex-shrink: 0; }
+
+.hamburger-menu { position: fixed !important; top: 15px !important; left: 15px !important; z-index: 1003 !important; cursor: pointer; background-color: #4CAF50; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transform: none !important; margin-top: 0 !important; }
+.hamburger-icon { width: 22px; height: 14px; position: relative; transform: rotate(0deg); transition: .5s ease-in-out; cursor: pointer; }
+.hamburger-icon .line { display: block; position: absolute; height: 2px; width: 100%; background: white; border-radius: 2px; opacity: 1; left: 0; transform: rotate(0deg); transition: .25s ease-in-out; }
+.hamburger-icon .line1 { top: 0px; } .hamburger-icon .line2 { top: 6px; } .hamburger-icon .line3 { top: 12px; }
+.hamburger-icon.active .line1 { top: 6px; transform: rotate(45deg); }
+.hamburger-icon.active .line2 { opacity: 0; }
+.hamburger-icon.active .line3 { top: 6px; transform: rotate(-45deg); }
+
+.sidebar { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: #e3e2e2 ; z-index: 1002; transition: left 0.3s ease-in-out; box-shadow: 2px 0 5px rgba(0,0,0,0.2); padding-top: 0; padding-bottom: 20px; display: flex; flex-direction: column; }
+.sidebar.active { left: 0; }
+.sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+.sidebar-overlay.active { display: block; opacity: 1; }
+
+.service-title-container { width: 100%; padding: 15px 10px; text-align: center; border-bottom: 1px solid #ddd; background-color: white; flex-shrink: 0; }
+.service-title-container h1 { margin-top: 0; margin-bottom: 5px; }
+.service-title-container .version { margin-bottom: 5px; }
+.service-title-container h2 { margin-top: 0; margin-bottom: 10px; }
+
+.sidebar-main-menu { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 15px; padding-bottom: 20px; width: 100%; flex-shrink: 0; background-color: #e3e2e2; }
+#sidebarIntervencionButton, #sidebarPlantillasButton, #sidebarGestionTrenesButton { width: 220px !important; max-width: 90%; margin-top: 0 !important; height: 40px !important; padding: 0 10px !important; margin-bottom: 0px !important; }
+.sidebar-accordions-container { flex-grow: 1; overflow-y: auto; width: 100%; padding: 0 10px; box-sizing: border-box; }
+.sidebar-accordion { width: 100%; margin-bottom: 0; } 
+.sidebar-accordion-header { width: 100% !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; margin-bottom: 15px !important; font-weight: bold !important; text-align: center !important; border-radius: 8px !important; padding: 12px 30px 12px 12px !important; position: relative !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box; color: white !important; text-shadow: 0 1px 1px rgba(0,0,0,0.2) !important; font-family: Arial, sans-serif !important; }
+.sidebar-accordion-header .arrow-icon { position: absolute !important; right: 15px !important; top: 50% !important; transform: translateY(-50%) !important; font-size: 18px; z-index: 2; }
+.sidebar-accordion-content { width: 100% !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; background-color: #f5f5f5 !important; border-radius: 0 0 8px 8px !important; padding: 15px !important; text-align: left; overflow: hidden; display: none; box-sizing: border-box; transition: none !important; animation: none !important; }
+.sidebar-accordion-header[data-section="servicio"] + .sidebar-accordion-content { background-color: #e3dcc5 !important; }
+#servicioContent select, #servicioContent input, #servicioContent button { border: 1px solid rgba(0,0,0,0.1) !important; }
+
+#train-load-container { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 15px !important; }
+#trainIdSelect { flex-grow: 1; max-width: none; text-align: center; text-align-last: center; font-size: 14px !important; height: 40px !important; padding: 0 10px !important; border-radius: 5px; }
+#loadTrainButton { width: auto !important; max-width: none; font-weight: bold; background-color: #27ae60 !important; color: white !important; padding: 0 15px !important; height: 40px !important; flex-shrink: 0; }
+#train-name-display { display: none; padding: 10px; margin: 15px auto !important; background-color: #e9ecef; border: 1px solid #ced4da; border-radius: 8px; text-align: center; font-weight: bold; color: #495057; max-width: 90%; word-break: break-word; }
+
+.subsection-title { cursor: pointer; display: flex; justify-content: space-between; align-items: center; background-color: #f5f5f5; padding: 12px; border-radius: 5px; margin-bottom: 15px; margin-top: 15px; user-select: none; text-align: center; font-weight: bold; }
+.subsection-title .arrow-icon { font-size: 18px; }
+#checkboxContent, #labelContent, #jumpContent, #seatIconContent { display: none; padding: 10px 15px; margin-bottom: 20px; }
+
+#resetAppButton { width: auto; min-width: 75px; margin: 10px auto; display: block; padding: 10px 12px; font-weight: bold; border-radius: 8px; text-align: center; font-size: 14px; color: white !important; text-shadow: none !important; }
+#resetAllButton, #invertStopsButton, #toggleSeatsButton, #autoFoldButton, .showSeatsButton, #invertSeatsButton, #applyCheckboxSize, #resetCheckboxSize, #applyLabelSize, #resetLabelSize, #applyJumpSize, #resetJumpSize, #undoDesmarcarButton { width: 90%; max-width: 280px; margin: 10px auto; display: block; }
+.sidebar-accordion-content > * { display: block; margin: 10px auto; width: 90%; max-width: 280px; }
+.sidebar-accordion-content select, .sidebar-accordion-content input { text-align: center; width: 100%; max-width: 280px; }
+.seat-count-container { display: flex !important; align-items: center !important; justify-content: center; margin: 15px auto !important; text-align: center !important; gap: 8px; }
+#maxSeats { height: 40px !important; line-height: 40px !important; font-size: 16px !important; padding: 0 10px !important; width: 80px !important; text-align: center !important; box-sizing: border-box !important; border-radius: 5px !important; border: 1px solid #ddd !important; }
+input[type="range"] { margin-left: auto; margin-right: auto; display: block; }
+.checkbox-size-control, .label-size-control, .jump-size-control, .seat-icon-size-control { text-align: center; margin-left: auto; margin-right: auto; }
+.stops-buttons-container, .stops-filter-container { margin-left: auto; margin-right: auto; text-align: center; }
+.stops-buttons-container, .stops-filter-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 0 5px; margin-top: 15px; }
+.stops-buttons-container .reset-all-stops-actual-btn { width: 100% !important; flex-basis: 100% !important; margin-bottom: 8px !important; height: 40px; padding: 5px !important; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px !important; background-color: #e74c3c !important; color: white !important; font-weight: bold !important; text-shadow: none !important; border-radius: 5px !important; cursor:pointer !important; }
+.stops-buttons-container .reset-all-stops-actual-btn:hover { background-color: #c0392b !important; }
+.stops-buttons-container .resetStopButton:not(.reset-all-stops-actual-btn) { flex-basis: calc(50% - 4px); width: calc(50% - 4px) !important; height: 40px; padding: 5px !important; margin: 0 !important; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px !important; font-weight: bold !important; line-height: 1.2; overflow: hidden; white-space: normal; word-break: break-word; background-color: #f1c40f !important; color: black !important; text-shadow: none !important; border-radius: 5px !important; cursor:pointer !important; }
+.stops-buttons-container .resetStopButton:not(.reset-all-stops-actual-btn):hover { background-color: #d4ac0d !important; }
+
+.paradas-main-buttons { display: flex; justify-content: space-around; gap: 10px; margin-bottom: 15px; }
+.paradas-main-buttons button { flex: 1; background-color: #e74c3c !important; }
+.paradas-main-buttons button:hover { background-color: #c0392b !important; }
+.paradas-main-buttons button.active { background-color: #f1c40f !important; color: black !important; box-shadow: inset 0 3px 5px rgba(0,0,0,0.25) !important; }
+#desmarcar-controls, #filtrar-controls { border-top: 1px solid #ccc; padding-top: 15px; }
+.no-stops-message { text-align: center; color: #666; font-style: italic; padding: 10px; }
+.stops-filter-container .clear-filter-btn { width: 100% !important; flex-basis: 100% !important; margin-bottom: 8px !important; height: 40px; padding: 5px !important; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px !important; background-color: #95a5a6 !important; color: white !important; font-weight: bold !important; text-shadow: none !important; border-radius: 5px !important; cursor:pointer !important; }
+.stops-filter-container .clear-filter-btn:hover { background-color: #7f8c8d !important; }
+.stops-filter-container .filterStopButton { flex-basis: calc(50% - 4px); width: calc(50% - 4px) !important; height: 40px; padding: 5px !important; margin: 0 !important; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px !important; font-weight: bold !important; line-height: 1.2; overflow: hidden; white-space: normal; word-break: break-word; background-color: #3498db !important; color: white !important; text-shadow: none !important; border-radius: 5px !important; cursor:pointer !important; }
+.stops-filter-container .filterStopButton:hover { background-color: #2980b9 !important; }
+.stops-filter-container .filterStopButton.active { background-color: #f1c40f !important; color: black !important; box-shadow: inset 0 3px 5px rgba(0,0,0,0.25) !important; transform: translateY(1px); }
+
+#stopsDirectionIndicator { display: inline-block; margin-left: 5px; }
+.stops-columns-container { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; width: 100%; max-width: 600px; }
+.stops-column { margin: 0 5px; flex: 1; min-width: 110px; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+#sidebarIntervencionButton, #sidebarPlantillasButton, #sidebarGestionTrenesButton { background-color: #259b56 !important; }
+#sidebarIntervencionButton:hover, #sidebarPlantillasButton:hover, #sidebarGestionTrenesButton:hover { background-color: #27ae60 !important; }
+.sidebar-button.active-view-button { background-color: #1e7e45 !important; box-shadow: inset 0 3px 5px rgba(0,0,0,0.25) !important; transform: translateY(1px); }
+.sidebar-accordion-header { background-color: #9b59b6 !important; }
+.sidebar-accordion-header .arrow-icon { color: white !important; }
+.sidebar-accordion-header[data-section="servicio"] { background-color: #e74c3c !important; }
+.sidebar-accordion-content, .sidebar-accordion-content *, .subsection-title, .subsection-title span { color: #000000 !important; }
+
+.navigation button, #legendButton { background-color: #8e44ad !important; color: white !important; }
+.navigation button:hover, #legendButton:hover { background-color: #782896 !important; }
+
+#lockScreenButton { position: fixed !important; top: 15px !important; right: 15px !important; z-index: 1000 !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background-color: #8e44ad !important; color: white !important; display: flex !important; justify-content: center !important; align-items: center !important; padding: 0 !important; margin: 0 !important; box-shadow: 0 2px 5px rgba(0,0,0,0.3) !important; border: none !important; cursor: pointer; }
+#lockScreenButton:hover { background-color: #782896 !important; }
+
+.plantilla-control-button { width: 40px !important; height: 40px !important; padding: 0 !important; font-size: 20px !important; line-height: 40px !important; text-align: center !important; border-radius: 8px !important; color: white !important; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: background-color 0.2s, transform 0.1s, box-shadow 0.1s; margin: 0 !important; border: none; }
+.plantilla-control-button:hover { transform: translateY(-1px); box-shadow: 0 4px 6px rgba(0,0,0,0.25); }
+.plantilla-control-button:active, .plantilla-control-button.active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
+.red-button { background-color: #e74c3c !important; }
+.red-button:hover { background-color: #c0392b !important; }
+.red-button.active { background-color: #a01616 !important; }
+.black-button { background-color: #34495e !important; }
+.black-button:hover { background-color: #2c3e50 !important; }
+
+#autoFoldButton:not(.active) { background-color: #f1c40f !important; color: black !important; text-shadow: none !important; font-weight: bold !important; }
+#autoFoldButton:not(.active):hover { background-color: #d4ac0d !important; }
+#autoFoldButton.active { background-color: #e74c3c !important; color: white !important; }
+#invertSeatsButton, #invertStopsButton { background-color: #95a5a6 !important; color: white !important; }
+#invertSeatsButton:hover, #invertStopsButton:hover { background-color: #7f8c8d !important; }
+#invertSeatsButton[data-active="true"] { background-color: #e74c3c !important; color: white !important; }
+
+#undoDesmarcarButton { background-color: #3498db; color: white; font-weight: bold; }
+#undoDesmarcarButton:hover:not(:disabled) { background-color: #2980b9; }
+#undoDesmarcarButton:disabled { background-color: #bdc3c7 !important; cursor: not-allowed; opacity: 0.7; }
+
+#shareButton { background-color: #1abc9c !important; color:white !important; }
+#shareButton:hover { background-color: #16a085 !important; }
+#shareExportButton { background-color: #27ae60 !important; color:white !important; }
+#shareExportButton:hover { background-color: #219955 !important; }
+#shareImportButton { background-color: #3498db !important; color:white !important; }
+#shareImportButton:hover { background-color: #2980b9 !important; }
+#resetAppButton, #closeLegend, #closeShareModal, #closeOtherStopsModal { background-color: #e74c3c !important; color: white !important; }
+#resetAppButton:hover, #closeLegend:hover, #closeShareModal:hover, #closeOtherStopsModal:hover { background-color: #c0392b !important; }
+
+#closeSeatInfoModal {
+    width: 50%;
+    margin: 0 auto;
+    background-color: #8e44ad !important; /* Color morado */
+    color: white !important; /* Texto en color blanco */
+}
+#closeSeatInfoModal:hover {
+    background-color: #782896 !important; /* Morado más oscuro al pasar el ratón */
+}
+
+#gestionTrenesUIContainer .management-section { margin-bottom: 30px; border-bottom: 1px solid #ccc; padding-bottom: 20px; }
+#gestionTrenesUIContainer .management-section:last-child { border-bottom: none; }
+#gestionTrenesUIContainer h3, #gestionTrenesUIContainer h4 { margin-top: 0; margin-bottom: 15px; color: #333; text-align: center; }
+#train-sort-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+.sort-btn { padding: 8px 12px !important; font-size: 12px !important; width: auto !important; background-color: #bdc3c7 !important; color: #2c3e50 !important; font-weight: bold !important; }
+.sort-btn.active { background-color: #3498db !important; color: white !important; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2) !important; }
+#gestionTrenesUIContainer #train-list-container { border: 1px solid #ddd; padding: 10px; border-radius: 5px; margin-bottom:15px; background-color: #fff; min-height: 100px; }
+#gestionTrenesUIContainer #train-list-container ul { list-style: none; padding: 0; margin: 0; }
+#gestionTrenesUIContainer #train-list-container li { display: flex; justify-content: space-between; align-items: center; padding: 10px 8px; border-bottom: 1px solid #eee; }
+#gestionTrenesUIContainer #train-list-container li:last-child { border-bottom: none; }
+#gestionTrenesUIContainer #train-list-container .train-name { font-weight: bold; color: #333; text-align: left; flex-grow: 1; margin-right: 10px; }
+#gestionTrenesUIContainer #train-list-container .train-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+#gestionTrenesUIContainer #train-list-container .train-actions button { margin-left: 0; padding: 8px 10px; font-size: 12px; width: 100%; box-sizing: border-box; text-align: center; color: white !important; text-shadow: none !important; border-radius: 5px; }
+#gestionTrenesUIContainer .edit-btn { background-color: #3498db !important; }
+#gestionTrenesUIContainer .duplicate-invert-btn { background-color: #f39c12 !important; }
+#gestionTrenesUIContainer .delete-btn { background-color: #e74c3c !important; }
+
+#gestionTrenesUIContainer #train-edit-form-container { display: none; margin-top: 20px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+#gestionTrenesUIContainer #train-edit-form-container .form-group { margin-bottom: 15px; text-align: left; }
+#gestionTrenesUIContainer #train-edit-form-container label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+#gestionTrenesUIContainer #train-edit-form-container input[type="number"], #gestionTrenesUIContainer #train-edit-form-container input[type="text"], #gestionTrenesUIContainer #train-edit-form-container textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; color: #333 !important; font-size: 14px; }
+#gestionTrenesUIContainer #train-edit-form-container textarea { height: 120px; resize: vertical; }
+#gestionTrenesUIContainer #special-stops-container .form-group { margin-bottom: 15px; text-align: left;}
+#gestionTrenesUIContainer #special-stops-container label { display: block; margin-bottom: 5px; font-weight: bold; text-transform: capitalize; color: #555; }
+#gestionTrenesUIContainer #special-stops-container textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; height: 100px; resize: vertical; box-sizing: border-box; color: #333 !important; font-size: 14px; }
+#gestionTrenesUIContainer .management-controls { padding: 20px; border-bottom: 2px solid #ccc; margin-bottom: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+#gestionTrenesUIContainer .management-controls button { width: auto; padding: 10px 20px; font-size: 14px; }
+#gestionTrenesUIContainer #add-new-train-btn, #gestionTrenesUIContainer #save-special-stops-btn { display: block; margin: 15px auto !important; width: auto; padding: 10px 20px; }
+#gestionTrenesUIContainer #train-edit-form-container div[style*="display:flex"] button { width: 45% !important; }
+.main-content > div { padding-left: 15px; padding-right: 15px; }
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.stops-pages-container { overflow: hidden; position: relative; }
+.stops-pages-slider { display: flex; transition: transform 0.3s ease; }
+.stops-page { width: 100%; padding: 10px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; }
+.pagination-dots { display: flex; justify-content: center; gap: 5px; margin-top: 10px; }
+.pagination-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #ccc; cursor: pointer; transition: background-color 0.3s; }
+.pagination-dot.active { background-color: #4CAF50; }
+
+.seat-extra-controls { display: flex; justify-content: space-around; gap: 10px; padding: 8px 0; border-top: 1px solid #e0e0e0; margin-top: 8px; align-items: center; }
+.seat-extra-controls .extra-btn { flex: 1; padding: 8px 5px; font-size: 14px; font-weight: bold; border-radius: 5px; border: 1px solid #ccc; background-color: #f0f0f0; color: #333; cursor: pointer; transition: all 0.2s ease; }
+.seat-extra-controls .extra-btn.active { color: white; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+.seat-extra-controls .enlace-btn.active { background-color: #3498db; border-color: #2980b9; }
+.seat-extra-controls .atencion-btn.active { background-color: #f1c40f; border-color: #f39c12; color: black; }
+.seat-indicators { position: absolute; top: 4px; right: 8px; display: flex; gap: 4px; font-size: 16px; pointer-events: none; }
+
+.trd-seat.enlace-marker { border-radius: 50% !important; }
+.trd-seat.atencion-marker { background-color: #f1c40f !important; color: black !important; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); border-radius: 0 !important; padding-top: 5px; }
+.config-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 5px; margin-bottom: 15px; border-bottom: 1px solid #ddd; }
+.config-item span { font-weight: bold; }
+.switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: #4CAF50; }
+input:focus + .slider { box-shadow: 0 0 1px #4CAF50; }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 28px; }
+.slider.round:before { border-radius: 50%; }
+
+.seat-number.multi-selected, .standing-number.multi-selected { transform: scale(1.05); box-shadow: 0 0 0 3px #3498db, 0 4px 8px rgba(0,0,0,0.3); border: 2px solid white; }
+.multi-select-fab { position: fixed; bottom: 80px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background-color: #3498db; color: white; display: flex; justify-content: center; align-items: center; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 1000; cursor: pointer; border: none; padding: 0; }
+#multiSelectCounter { position: absolute; top: -5px; right: -5px; background-color: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 14px; font-weight: bold; display: flex; justify-content: center; align-items: center; border: 2px solid white; }
+#multiSelectCancelBtn { position: absolute; top: -10px; left: -10px; background-color: #95a5a6; color: white; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center; border: 2px solid white; cursor: pointer; padding: 0; line-height: 1; }
+
+.trd-seat.plantilla-selected { box-shadow: 0 0 0 3px #3498db, 0 4px 8px rgba(0,0,0,0.3); border: 2px solid white; transform: scale(1.1); }
+#plantillaFab { position: fixed; bottom: 80px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background-color: #27ae60; color: white; display: flex; justify-content: center; align-items: center; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 1000; cursor: pointer; border: none; padding: 0; }
+#plantillaFabCounter { position: absolute; top: -5px; right: -5px; background-color: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 14px; font-weight: bold; display: flex; justify-content: center; align-items: center; border: 2px solid white; }
+#plantillaCancelBtn { position: absolute; top: -10px; left: -10px; background-color: #95a5a6; color: white; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center; border: 2px solid white; cursor: pointer; padding: 0; line-height: 1; }
+
+.plantilla-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 1050; }
+.plantilla-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #f5f5f5; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); z-index: 1060; width: 90%; max-width: 500px; max-height: 80vh; flex-direction: column; }
+.plantilla-modal h3 { margin-top: 0; text-align: center; color: #333; }
+#plantillaSelectedSeatsList { text-align: center; margin-bottom: 15px; font-size: 14px; color: #555; word-break: break-all; }
+#plantillaActionModalContent { flex-grow: 1; overflow-y: auto; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 15px 5px; margin-bottom: 15px; }
+#closePlantillaActionModal { background-color: #e74c3c !important; color: white !important; width: 50%; margin: 0 auto; }
+
+/* INICIO: Estilos para el nuevo modal de info de asiento */
+#seatInfoModalContent {
+    text-align: center;
+    margin: 15px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 10px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+#seatInfoModalContent p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+/* FIN: Estilos para el nuevo modal de info de asiento */
+
+.inversion-buttons { gap: 5px; }
+.button-separator { width: 10px; }
+
+#screenLockOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); z-index: 9999; justify-content: center; align-items: center; -webkit-tap-highlight-color: transparent; }
+#screenLockMessage { color: white; text-align: center; font-size: 24px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.5); user-select: none; }
+#screenLockMessage .lock-icon { font-size: 60px; margin-bottom: 15px; }
+#screenLockMessage span { display: block; font-size: 16px; font-weight: normal; margin-top: 10px; opacity: 0.8; }
+
+#train-stops-editor-container { border: 1px solid #ccc; border-radius: 5px; padding: 10px; background-color: #fff; }
+.stop-editor-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+.stop-editor-item:last-child { border-bottom: none; }
+.stop-editor-item input[type="text"] { flex-grow: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.stop-editor-item .remove-stop-btn { width: 30px !important; height: 30px !important; padding: 0 !important; font-size: 16px !important; font-weight: bold; background-color: #e74c3c !important; color: white !important; border-radius: 50% !important; flex-shrink: 0; line-height: 30px; }
+#add-new-stop-btn { display: block; width: auto; margin: 10px auto 0 auto; padding: 8px 15px; background-color: #27ae60 !important; color: white !important; }
+
+/* === INICIO ESTILOS MODIFICADOS PARA NUEVA DISPOSICIÓN === */
+
+/* --- Footer Fijo --- */
+#intervention-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 998;
+    background-color: #f0f0f0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+    display: none; /* Se muestra con JS */
+    flex-direction: column;
+}
+
+/* Contenedor de acciones del modo rápido en el footer */
+#fast-mode-actions-footer {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    padding: 8px;
+}
+#fast-mode-actions-footer .action-button {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Contenedor del selector de modo, ahora en el footer */
+.mode-toggle-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    background-color: #e9ecef;
+    width: 100%;
+}
+.mode-toggle-container span {
+    font-weight: bold;
+    color: #495057;
+}
+
+#fastModeControlsContainer {
+    display: none; 
+    padding: 10px 0;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
+#fastModeControlsContainer .inversion-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor de paradas del modo rápido, ahora en la cabecera */
+#fastModeStopsHeader {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 8px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    background-color: #f0f0f0;
+}
+#fastModeStopsHeader::-webkit-scrollbar {
+    display: none;
+}
+
+/* Estilo común para los botones de acción/parada del modo rápido */
+#fast-mode-actions-footer .action-button,
+#fastModeStopsHeader .action-button {
+    width: auto;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    background-color: #fff; 
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    margin: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+/* Botones de parada específicos */
+#fastModeStopsHeader .action-button {
+    flex-shrink: 0;
+    width: auto;
+}
+
+/* Estado activo de los botones */
+#fast-mode-actions-footer .action-button.active,
+#fastModeStopsHeader .action-button.active {
+    background-color: #f1c40f;
+    color: black;
+    border-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#fastModeStopsHeader .action-button.active {
+    background-color: #f1c40f !important;
+    color: black !important;
+}
+
+/* Botón "Borrar" */
+#fast-mode-actions-footer .action-button.borrar-btn {
+    background-color: #c0392b; 
+    color: white;
+    border-color: transparent;
+}
+#fast-mode-actions-footer .action-button.borrar-btn.active {
+    background-color: #e74c3c; 
+    color: white;
+    border-color: #fff;
+}
+
+
+#otherStopsModalContent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+#otherStopsModalContent button {
+    width: calc(50% - 5px);
+    margin: 0;
+    padding: 12px 5px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #3498db;
+    color: white;
+}
+#otherStopsModalContent button.active {
+    background-color: #f1c40f !important;
+    color: black !important;
+}
+
+.stop-editor-item .bold-checkbox-container,
+.stop-editor-item .frequent-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.stop-editor-item .bold-checkbox-container input[type="checkbox"],
+.stop-editor-item .frequent-checkbox-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+/* === FIN ESTILOS MODIFICADOS === */
+
+/* --- Ocultar/Mostrar elementos según el modo --- */
+body.fast-mode-active #intervention-header .search-container {
+    display: none !important;
+}
+body.fast-mode-active #intervention-header .navigation {
+    display: none !important;
+}
+body:not(.fast-mode-active) #intervention-header #fastModeStopsHeader {
+    display: none !important;
+}
+body:not(.fast-mode-active) #fast-mode-actions-footer {
+    display: none !important;
+}
+
+
+/* INICIO: Estilos para el modal de información de asiento en modo rápido */
+#seatInfoModalContent .info-stop-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5px;
+    border-bottom: 1px solid #e0e0e0;
+}
+#seatInfoModalContent .info-stop-row:last-child {
+    border-bottom: none;
+}
+#seatInfoModalContent .seat-info-delete-btn {
+    width: 50% !important; /* Aumentamos el ancho */
+    padding: 8px 12px !important; /* Hacemos el padding más grande */
+    margin: 0 0 0 10px !important;
+    font-size: 14px !important; /* Aumentamos el tamaño de la fuente */
+    background-color: #e74c3c !important;
+    color: white !important;
+    font-weight: bold !important;
+    flex-shrink: 0;
+}
+/* FIN: Estilos para el modal */
+
+/* === INICIO: Estilos para el Escritorio (v19.0.0+) === */
+#desktopSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    background-color: #f5f5f5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 900;
+    padding: 20px;
+}
+
+.desktop-container {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.desktop-instruction {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.desktop-content-box {
+    position: relative;
+    background-color: #259b56; /* Color cambiado a verde */
+    color: white;
+    padding: 40px 20px;
+    border-radius: 0; /* Esquinas rectas */
+    /* Sombra interior arriba, sombra exterior abajo */
+    box-shadow: inset 0 4px 6px -4px rgba(0, 0, 0, 0.7), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0,0,0,0.2); /* Borde sutil para definir mejor */
+}
+
+.desktop-content-box .version {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+}
+
+.desktop-content-box h1 {
+    font-size: 48px;
+    color: white;
+    margin: 0 0 10px 0;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.desktop-subtitle {
+    font-size: 18px;
+    margin: 0;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+}
+/* === FIN: Estilos para el Escritorio === */
+
+/* === INICIO: Estilos para el Modal de Alerta Personalizado === */
+.custom-alert-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 10000;
+}
+.custom-alert-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    z-index: 10001;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+.custom-alert-modal h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 20px;
+}
+.custom-alert-modal p {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.5;
+}
+#custom-alert-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+#custom-alert-buttons button {
+    width: auto;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    min-width: 100px;
+    margin: 0;
+}
+#custom-alert-buttons button.ok-btn {
+    background-color: #27ae60 !important;
+    color: white !important;
+}
+#custom-alert-buttons button.cancel-btn {
+    background-color: #e74c3c !important;
+    color: white !important;
+}
+/* === FIN: Estilos para el Modal de Alerta Personalizado === */

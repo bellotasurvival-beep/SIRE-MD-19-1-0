@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIRE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<!-- Pantalla de carga -->
+<div id="loading-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #f5f5f5; display: flex; justify-content: center; align-items: center; z-index: 9999;">
+<div style="text-align: center;">
+<h1 style="color: #4CAF50; margin-bottom: 20px;">SIRE-MD</h1>
+<div style="width: 50px; height: 50px; border: 5px solid #4CAF50; border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+<p style="margin-top: 20px; color: #333;">Cargando...</p>
+</div>
+</div>
+
+<!-- Pantalla para volver a entrar en pantalla completa -->
+<div id="reenter-fullscreen-prompt">
+    <div class="prompt-content">
+        <h1>SIRE-MD</h1>
+        <p>La aplicación funciona mejor en pantalla completa.</p>
+        <button id="reenter-fullscreen-btn">Volver a la aplicación</button>
+    </div>
+</div>
+
+<!-- Menú Hamburguesa -->
+<div class="hamburger-menu" id="hamburgerMenu">
+    <div class="hamburger-icon">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+        <span class="line line3"></span>
+    </div>
+</div>
+
+<!-- Botón de bloqueo de pantalla -->
+<button id="lockScreenButton" title="Bloquear pantalla"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
+
+<!-- INICIO: Vista de Escritorio (MODIFICADA) -->
+<div id="desktopSection" style="display: none;">
+    <div class="desktop-container">
+        <p class="desktop-instruction">Cargue un tren para comenzar</p>
+        <div class="desktop-content-box">
+            <div class="version"></div>
+            <h1>SIRE-MD</h1>
+            <p class="desktop-subtitle">Sistema de Intervención de Renfe<br>Media Distancia</p>
+        </div>
+    </div>
+</div>
+<!-- FIN: Vista de Escritorio -->
+
+<!-- Overlay para cuando el sidebar está abierto -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar / Menú Lateral -->
+<div class="sidebar" id="sidebar">
+    <div class="service-title-container">
+        <h1>SIRE-MD</h1>
+        <div class="version"></div> 
+        <h2>Corandar © 2025</h2>
+    </div>
+    <div class="sidebar-main-menu">
+        <button id="sidebarIntervencionButton" class="sidebar-button">INTERVENCIÓN</button>
+        <button id="sidebarPlantillasButton" class="sidebar-button">PLANTILLA</button>
+        <button id="sidebarGestionTrenesButton" class="sidebar-button">GESTIÓN</button>
+    </div>
+    <div class="sidebar-accordions-container">
+        <div class="sidebar-accordion">
+            <div class="sidebar-accordion-header" data-section="servicio">Servicio<span class="arrow-icon">▼</span></div>
+            <div class="sidebar-accordion-content" id="servicioContent">
+                <div id="train-load-container">
+                    <select id="trainIdSelect"></select>
+                    <button id="loadTrainButton">CARGAR</button>
+                </div>
+                <div id="train-name-display">
+                    <span id="loadedTrainName"></span>
+                </div>
+                <div class="seat-count-container">
+                    <span>Nº de asientos:</span>
+                    <input type="number" id="maxSeats" min="1" max="999" value="265">
+                </div>
+                <button id="resetAppButton">REINICIAR</button>
+                <button id="shareButton" class="sidebar-button">COMPARTIR</button>
+            </div>
+        </div>
+        <div class="sidebar-accordion">
+            <div class="sidebar-accordion-header" data-section="paradas">Paradas<span class="arrow-icon">▼</span></div>
+            <div class="sidebar-accordion-content" id="paradasContent">
+                <!-- Contenido generado dinámicamente por populateStopsControls() -->
+                <button id="resetAllButton" class="hidden-button">Desmarcar todas</button>
+                <button id="invertStopsButton" style="display: none;">Invertir paradas</button>
+            </div>
+        </div>
+        <div class="sidebar-accordion">
+            <div class="sidebar-accordion-header" data-section="asientos">Asientos<span class="arrow-icon">▼</span></div>
+            <div class="sidebar-accordion-content" id="asientosContent">
+                <button id="toggleSeatsButton">Plegar Asientos</button>
+                <button id="autoFoldButton">Plegado automático</button>
+                <button class="showSeatsButton" data-show="free">Libres</button>
+                <button class="showSeatsButton" data-show="occupied">Ocupados</button>
+                <button class="showSeatsButton" data-show="all">Todos</button>
+                <button id="invertSeatsButton">Invertir asientos</button>
+            </div>
+        </div>
+        <div class="sidebar-accordion">
+            <div class="sidebar-accordion-header" data-section="configuracion">Configuración<span class="arrow-icon">▼</span></div>
+            <div class="sidebar-accordion-content" id="configuracionContent">
+                <div class="subsection" id="checkboxSubsection">
+                    <div class="subsection-title">Checkbox<span id="checkboxToggle" class="arrow-icon">▼</span></div>
+                    <div id="checkboxContent" style="display: none;">
+                        <div class="checkbox-size-control">
+                            <label for="checkboxSize">Tamaño verificador:</label>
+                            <div style="display:flex;align-items:center;"><input type="range" id="checkboxSize" min="16" max="30" value="25" step="1"><span id="checkboxSizeValue">25px</span></div>
+                            <div style="display:flex;align-items:center;margin-top:8px;"><label>Valor:</label><input type="number" id="checkboxSizeInput" min="16" max="30" value="25"></div>
+                            <div style="display:flex;justify-content:space-between;margin-top:5px;"><button id="applyCheckboxSize">Aplicar</button><button id="resetCheckboxSize">Restablecer</button></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="subsection" id="labelSizeSubsection">
+                    <div class="subsection-title">Tamaño texto<span id="labelToggle" class="arrow-icon">▼</span></div>
+                    <div id="labelContent" style="display: none;">
+                        <div class="label-size-control">
+                            <label for="labelSize">Tamaño texto paradas:</label>
+                            <div style="display:flex;align-items:center;"><input type="range" id="labelSize" min="10" max="20" value="13" step="1"><span id="labelSizeValue">13px</span></div>
+                            <div style="display:flex;align-items:center;margin-top:8px;"><label>Valor:</label><input type="number" id="labelSizeInput" min="10" max="20" value="13"></div>
+                            <div style="display:flex;justify-content:space-between;margin-top:5px;"><button id="applyLabelSize">Aplicar</button><button id="resetLabelSize">Restablecer</button></div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="subsection" id="jumpSizeSubsection">
+                    <div class="subsection-title">Salto asientos<span id="jumpToggle" class="arrow-icon">▼</span></div>
+                    <div id="jumpContent" style="display: none;">
+                        <div class="jump-size-control">
+                            <label for="jumpSize">Nº de asientos a saltar:</label>
+                            <div style="display:flex;align-items:center;"><input type="range" id="jumpSize" min="1" max="100" value="30" step="1"><span id="jumpSizeValue">30</span></div>
+                            <div style="display:flex;align-items:center;margin-top:8px;"><label>Valor:</label><input type="number" id="jumpSizeInput" min="1" max="100" value="30"></div>
+                            <div style="display:flex;justify-content:space-between;margin-top:5px;"><button id="applyJumpSize">Aplicar</button><button id="resetJumpSize">Restablecer</button></div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="subsection" id="seatIconSizeSubsection">
+                    <div class="subsection-title">Tamaño icono<span id="seatIconToggle" class="arrow-icon">▼</span></div>
+                    <div id="seatIconContent" style="display: none;">
+                        <div class="seat-icon-size-control">
+                            <label for="seatIconSize">Tamaño icono asiento:</label>
+                            <div style="display:flex;align-items:center;"><input type="range" id="seatIconSize" min="30" max="50" value="40" step="1"><span id="seatIconSizeValue">40px</span></div>
+                            <div style="display:flex;align-items:center;margin-top:8px;"><label>Valor:</label><input type="number" id="seatIconSizeInput" min="30" max="50" value="40"></div>
+                            <div style="display:flex;justify-content:space-between;margin-top:5px;"><button id="applySeatIconSize">Aplicar</button><button id="resetSeatIconSize">Restablecer</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div> 
+
+<div class="main-content" id="mainContent">
+    <div id="mainSection" style="display: none;"> 
+        <!-- --- INICIO: CABECERA FIJA DE INTERVENCIÓN (MODIFICADA) --- -->
+        <div id="intervention-header">
+            <div class="search-container">
+                <input type="number" id="searchBox" placeholder="Nº de asiento">
+                <button id="searchButton">Buscar</button>
+            </div>
+
+            <!-- 1. Contenedor de los 5 botones de control de plantilla para Modo Rápido -->
+            <div id="fastModeControlsContainer" style="display: none;">
+                 <div class="inversion-buttons">
+                    <button class="plantilla-control-button black-button js-shift-left-down" title="Desplazar columnas izquierdas abajo">L ↑</button>
+                    <button class="plantilla-control-button black-button js-shift-left-up" title="Desplazar columnas izquierdas arriba">L ↓</button>
+                    <div class="button-separator"></div>
+                    <!-- Botón de pantalla completa eliminado -->
+                    <button class="plantilla-control-button red-button js-invert-plantilla" title="Invertir vertical">↕</button>
+                    <button class="plantilla-control-button red-button js-invert-horizontal" title="Invertir horizontal">↔</button>
+                </div>
+            </div>
+
+            <!-- 2. Contenedor para controles que se mueven a la cabecera -->
+            <div id="header-controls-swap-area">
+                <!-- Controles de navegación de Modo Normal -->
+                <div class="navigation" style="display: none;">
+                    <button id="firstSeatButton" title="Primer asiento"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/><path d="M5 19V5"/></svg></button>
+                    <button id="prevJumpButton" title="Retroceder asientos"><div style="display:flex;align-items:center;justify-content:center;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span id="prevJumpValue" style="margin-left:3px;font-size:12px;font-weight:bold;">30</span></div></button>
+                    <button id="nextJumpButton" title="Avanzar asientos"><div style="display:flex;align-items:center;justify-content:center;"><span id="nextJumpValue" style="margin-right:3px;font-size:12px;font-weight:bold;">30</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></button>
+                    <button id="lastSeatButton" title="Último asiento"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/><path d="M19 19V5"/></svg></button>
+                </div>
+
+                <!-- Controles de paradas de Modo Rápido -->
+                <div id="fastModeStopsHeader" style="display: none;"></div>
+            </div>
+        </div>
+        <!-- --- FIN: CABECERA FIJA DE INTERVENCIÓN --- -->
+
+        <!-- --- INICIO: CONTENEDOR DE SCROLL PARA ASIENTOS --- -->
+        <div id="intervention-scroll-content">
+            <div id="normalModeSection">
+                 <div class="section">
+                    <button id="legendButton">Mostrar leyenda</button>
+                </div>
+                <div class="seats-container" id="seatsContainer"></div>
+                <div class="total-container" id="totalContainer"></div>
+            </div>
+
+            <div id="fastModeSection" style="display: none;">
+                <div id="fastModeSeatLayout"></div>
+                <div class="total-container" id="fastModeTotalContainer"></div>
+            </div>
+        </div>
+        <!-- --- FIN: CONTENEDOR DE SCROLL --- -->
+    </div>
+
+    <div id="plantillasSection" style="display: none;">
+        <div class="plantilla-header-fixed">
+            <div class="inversion-buttons">
+                <button class="plantilla-control-button black-button js-shift-left-down" title="Desplazar columnas izquierdas abajo">L ↑</button>
+                <button class="plantilla-control-button black-button js-shift-left-up" title="Desplazar columnas izquierdas arriba">L ↓</button>
+                <div class="button-separator"></div>
+                <button class="plantilla-control-button red-button js-invert-plantilla" title="Invertir vertical">↕</button>
+                <button class="plantilla-control-button red-button js-invert-horizontal" title="Invertir horizontal">↔</button>
+            </div>
+        </div>
+        <div id="plantillaContentScrollable">
+            <div id="plantillaContent"></div>
+        </div>
+    </div>
+
+    <div id="gestionTrenesSection" style="display: none;">
+        <h1 style="text-align: center; margin-top: 20px; margin-bottom: 10px;">Gestión de Trenes y Paradas</h1>
+        <div id="gestionTrenesUIContainer" style="padding: 10px 20px 70px 20px; max-width: 800px; margin: 0 auto;"></div>
+    </div>
+
+    <div class="section" id="standingSection" style="display: none;">
+        <div class="section-title" style="cursor: pointer;">VIAJEROS SIN ASIENTO<span id="standingToggle" class="arrow-icon">▼</span></div>
+        <div id="standingContent" style="display: none;"></div>
+    </div>
+</div>
+
+<!-- INICIO: Nuevo footer fijo para controles de intervención -->
+<div id="intervention-footer" style="display: none;">
+    <!-- Contenedor para acciones de Modo Rápido (Borrar, Enlace, etc) -->
+    <div id="fast-mode-actions-footer" style="display: none;"></div>
+    
+    <!-- Contenedor para el selector de modo (siempre visible en la vista de intervención) -->
+    <div class="mode-toggle-container">
+        <span>Modo Normal</span>
+        <label class="switch">
+            <input type="checkbox" id="interventionModeToggle">
+            <span class="slider round"></span>
+        </label>
+        <span>Modo Rápido</span>
+    </div>
+</div>
+<!-- FIN: Nuevo footer fijo -->
+
+
+<div class="legend" id="legendModal">
+    <h3>Leyenda de colores</h3>
+    <div class="legend-item"><div class="legend-color" style="background-color:#FF69B4;"></div><div>Facultativa</div></div>
+    <div class="legend-item"><div class="legend-color" style="background-color:#FFA500;"></div><div>OT</div></div>
+    <div class="legend-item"><div class="legend-color" style="background-color:#FF00FF;"></div><div>Facultativa y OT</div></div>
+    <div class="legend-item"><div class="legend-color" style="background-color:#87CEFA;"></div><div>Microbús</div></div>
+    <div class="legend-item"><div class="legend-color" style="background-color:#808080;"></div><div>Autobús</div></div>
+    <div class="legend-item"><div class="legend-color" style="background-color:#A52A2A;"></div><div>Facultativa y autobús</div></div>
+    <div class="legend-close"><button id="closeLegend">Cerrar</button></div>
+</div>
+
+<div id="shareModal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background-color:white;padding:20px;border-radius:10px;box-shadow:0 0 20px rgba(0,0,0,0.5);z-index:1100;width:80%;max-width:500px;">
+    <h3 style="text-align:center;margin-top:0;">Compartir Datos de Servicio</h3>
+    <div style="display:flex;flex-direction:column;gap:15px;margin:20px 0;">
+        <button id="shareExportButton">Exportar Datos de Servicio</button>
+        <button id="shareImportButton">Importar Datos de Servicio</button>
+        <input type="file" id="shareImportFileInput" style="display:none;" accept=".json">
+    </div>
+    <button id="closeShareModal">Cerrar</button>
+</div>
+<div id="shareModalOverlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,0.5);z-index:1090;"></div>
+
+<div id="plantillaActionModalOverlay" class="plantilla-modal-overlay"></div>
+<div id="plantillaActionModal" class="plantilla-modal">
+    <h3 id="plantillaActionModalTitle">Aplicar acción a asientos</h3>
+    <div id="plantillaSelectedSeatsList"></div>
+    <div id="plantillaActionModalContent"></div>
+    <button id="closePlantillaActionModal" class="sidebar-button">Cerrar</button>
+</div>
+
+<div id="otherStopsModalOverlay" class="plantilla-modal-overlay"></div>
+<div id="otherStopsModal" class="plantilla-modal">
+    <h3>Otras Paradas</h3>
+    <div id="otherStopsModalContent"></div>
+    <button id="closeOtherStopsModal" class="sidebar-button">Cerrar</button>
+</div>
+
+<!-- INICIO: Nuevo Modal para Información de Asiento -->
+<div id="seatInfoModalOverlay" class="plantilla-modal-overlay"></div>
+<div id="seatInfoModal" class="plantilla-modal">
+    <h3 id="seatInfoModalTitle"></h3>
+    <div id="seatInfoModalContent"></div>
+    <button id="closeSeatInfoModal" class="sidebar-button">Cerrar</button>
+</div>
+<!-- FIN: Nuevo Modal para Información de Asiento -->
+
+<div id="screenLockOverlay">
+    <div id="screenLockMessage">
+        <div class="lock-icon">🔒</div>
+        Pantalla bloqueada<br>
+        <span>Toca dos veces para desbloquear</span>
+    </div>
+</div>
+
+<!-- INICIO: Modal personalizado para alertas y confirmaciones -->
+<div id="custom-alert-overlay" class="custom-alert-overlay"></div>
+<div id="custom-alert-modal" class="custom-alert-modal">
+    <h3 id="custom-alert-title"></h3>
+    <p id="custom-alert-message"></p>
+    <div id="custom-alert-buttons"></div>
+</div>
+<!-- FIN: Modal personalizado -->
+
+<script src="script.js"></script>
+</body>
+</html>
