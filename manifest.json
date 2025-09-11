@@ -2,6 +2,7 @@
   "name": "SIRE-MD",
   "short_name": "SIRE-MD",
   "start_url": "./index.html",
+  "id": "/SIRE-MD-19-1-0/",
   "display": "fullscreen",
   "background_color": "#f5f5f5",
   "theme_color": "#4CAF50",
