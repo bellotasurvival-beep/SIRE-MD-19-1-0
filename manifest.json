@@ -1,13 +1,13 @@
 {
   "name": "SIRE-MD",
   "short_name": "SIRE-MD",
-  "start_url": "./index.html",
+  "start_url": "/SIRE-MD-19-1-0/index.html",
   "id": "/SIRE-MD-19-1-0/",
   "display": "fullscreen",
-  "background_color": "#f5f5f5",
-  "theme_color": "#4CAF50",
+  "scope": "/SIRE-MD-19-1-0/",
+  "background_color": "#F5F5F5",
+  "theme_color": "#ACAE50",
   "orientation": "portrait",
-  "scope": "./",
   "lang": "es",
   "categories": [
     "utilities"
